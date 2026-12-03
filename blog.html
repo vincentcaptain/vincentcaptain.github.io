@@ -88,6 +88,7 @@
     if (!post || !/^[a-zA-Z0-9_-]+$/.test(post)) {
       document.getElementById('post-content').innerHTML = '<p class="error">No post specified. <a href="index.html">Go home</a>.</p>';
     } else {
+      if (/-zh$/.test(post)) document.documentElement.lang = 'zh-CN';
       fetch('blog/' + post + '.md')
         .then(function(res) {
           if (!res.ok) throw new Error('Post not found');
